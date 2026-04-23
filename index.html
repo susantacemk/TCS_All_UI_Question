@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Insurance Portal – Login</title>
+  <meta name="description" content="Secure login for the Vehicle Insurance Portal. Admin and UnderWriter access." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .default-hint { font-size:0.72rem;color:var(--text-dim);margin-top:10px;padding:8px 12px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid var(--border); }
+    .default-hint b { color:var(--primary-h); }
+  </style>
+</head>
+<body>
+  <div class="glow-blob a"></div>
+  <div class="glow-blob b"></div>
+
+  <div class="login-wrapper" style="position:relative;z-index:5;">
+
+    <!-- Brand -->
+    <div class="brand-bar">
+      <div class="logo">🚗</div>
+      <div>
+        <div class="app-name">VehicleInsure Portal</div>
+        <div class="app-tagline">Underwriter Management System</div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+
+      <!-- Role Tabs -->
+      <div class="role-tabs" role="tablist">
+        <button class="role-tab active" id="tab-admin" role="tab" aria-selected="true" aria-controls="panel-admin" onclick="switchRole('admin')">🔑 Admin Login</button>
+        <button class="role-tab"        id="tab-uw"    role="tab" aria-selected="false" aria-controls="panel-uw"    onclick="switchRole('uw')">🧑‍💼 UnderWriter Login</button>
+        <div class="role-tab-indicator" id="roleIndicator"></div>
+      </div>
+
+      <!-- ========== ADMIN PANEL ========== -->
+      <div class="login-form-area" id="panel-admin" role="tabpanel">
+        <h1 class="login-title">Admin Sign In</h1>
+        <p class="login-sub">Sign in with your administrator credentials.</p>
+
+        <div class="default-hint">Default: User ID&nbsp;<b>ADMIN001</b>&nbsp;/ Password&nbsp;<b>Admin@123</b></div>
+
+        <br/>
+        <form id="adminForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="a-uid">User ID <span class="req">*</span></label>
+            <input type="text" id="a-uid" class="field-input" placeholder="e.g. ADMIN001" autocomplete="off" required />
+            <span class="field-error" id="a-uid-err"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="a-pw">Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="a-pw" class="field-input" placeholder="Enter password" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" onclick="togglePw('a-pw',this)" aria-label="Toggle">
+                <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="a-pw-err"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="adminBtn">
+            <span id="adminBtnTxt">Sign In as Admin</span>
+            <span class="spinner" id="adminSpin" style="display:none;"></span>
+          </button>
+        </form>
+      </div>
+
+      <!-- ========== UNDERWRITER PANEL ========== -->
+      <div class="login-form-area" id="panel-uw" style="display:none;" role="tabpanel">
+        <h2 class="login-title">UnderWriter Sign In</h2>
+        <p class="login-sub">Enter your assigned credentials to access the portal.</p>
+
+        <br/>
+        <form id="uwForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="u-uid">UnderWriter ID <span class="req">*</span></label>
+            <input type="text" id="u-uid" class="field-input" placeholder="e.g. UW001" autocomplete="off" required />
+            <span class="field-error" id="u-uid-err"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="u-pw">Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="u-pw" class="field-input" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" onclick="togglePw('u-pw',this)" aria-label="Toggle">
+                <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="u-pw-err"></span>
+          </div>
+
+          <div class="alert alert-info" style="margin-bottom:0;">
+            ℹ️ UnderWriter credentials are created by the Administrator.
+          </div>
+          <br/>
+
+          <button type="submit" class="btn btn-primary btn-full" id="uwBtn">
+            <span id="uwBtnTxt">Sign In as UnderWriter</span>
+            <span class="spinner" id="uwSpin" style="display:none;"></span>
+          </button>
+        </form>
+      </div>
+
+    </div><!-- /login-card -->
+
+    <!-- Footer -->
+    <p style="margin-top:24px;font-size:0.75rem;color:var(--text-dim);">
+      Vehicle Insurance Portal &copy; 2025 &mdash; Secure Session-Based System
+    </p>
+
+  </div><!-- /login-wrapper -->
+
+  <script src="utils.js"></script>
+  <script>
+    // If already logged in, redirect
+    (function() {
+      if (getCurrentUser()) {
+        window.location.href = getRole() === 'admin' ? 'admin.html' : 'underwriter.html';
+      }
+    })();
+
+    let currentRole = 'admin';
+
+    function switchRole(role) {
+      currentRole = role;
+      document.getElementById('panel-admin').style.display = role === 'admin' ? '' : 'none';
+      document.getElementById('panel-uw').style.display    = role === 'uw'    ? '' : 'none';
+      document.getElementById('tab-admin').classList.toggle('active', role === 'admin');
+      document.getElementById('tab-uw').classList.toggle('active',    role === 'uw');
+      document.getElementById('tab-admin').setAttribute('aria-selected', role === 'admin');
+      document.getElementById('tab-uw').setAttribute('aria-selected',    role === 'uw');
+      document.getElementById('roleIndicator').classList.toggle('on-uw', role === 'uw');
+      clearErrors(['a-uid-err','a-pw-err','u-uid-err','u-pw-err']);
+    }
+
+    function clearErrors(ids) { ids.forEach(id => { const el=document.getElementById(id); if(el){el.textContent='';el.classList.remove('show');} }); }
+    function showErr(id, msg) { const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
+    function clearErr(id)     { const el=document.getElementById(id); el.textContent=''; el.classList.remove('show'); }
+
+    function togglePw(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.style.color = inp.type === 'text' ? 'var(--primary)' : '';
+    }
+
+    /* ---------- Admin Login ---------- */
+    document.getElementById('adminForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const uid = document.getElementById('a-uid').value.trim();
+      const pw  = document.getElementById('a-pw').value;
+      let ok = true;
+      clearErrors(['a-uid-err','a-pw-err']);
+
+      if (!uid) { showErr('a-uid-err','User ID is required.'); ok=false; }
+      if (!pw)  { showErr('a-pw-err','Password is required.'); ok=false; }
+      if (!ok) return;
+
+      setLoading('adminBtn','adminBtnTxt','adminSpin', true);
+      setTimeout(() => {
+        setLoading('adminBtn','adminBtnTxt','adminSpin', false);
+        if (uid === ADMIN_CREDS.userId && pw === ADMIN_CREDS.password) {
+          setSession({ userId: uid, name: 'Administrator' }, 'admin');
+          showToast('Welcome, Administrator!', 'success');
+          setTimeout(() => window.location.href = 'admin.html', 600);
+        } else {
+          showErr('a-pw-err','Invalid User ID or Password.');
+          showToast('Login failed. Check credentials.', 'error');
+        }
+      }, 800);
+    });
+
+    /* ---------- UnderWriter Login ---------- */
+    document.getElementById('uwForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const uid = document.getElementById('u-uid').value.trim();
+      const pw  = document.getElementById('u-pw').value;
+      let ok = true;
+      clearErrors(['u-uid-err','u-pw-err']);
+
+      if (!uid) { showErr('u-uid-err','UnderWriter ID is required.'); ok=false; }
+      if (!pw)  { showErr('u-pw-err','Password is required.'); ok=false; }
+      if (!ok) return;
+
+      setLoading('uwBtn','uwBtnTxt','uwSpin', true);
+      setTimeout(() => {
+        setLoading('uwBtn','uwBtnTxt','uwSpin', false);
+        const user = findUnderwriterById(uid);
+        if (user && user.password === pw) {
+          setSession({ userId: user.id, name: user.name }, 'underwriter');
+          showToast('Welcome, ' + user.name + '!', 'success');
+          setTimeout(() => window.location.href = 'underwriter.html', 600);
+        } else {
+          showErr('u-pw-err','Invalid UnderWriter ID or Password.');
+          showToast('Login failed. Check credentials.', 'error');
+        }
+      }, 800);
+    });
+
+    function setLoading(btnId, txtId, spinId, on) {
+      document.getElementById(btnId).disabled = on;
+      document.getElementById(txtId).style.display = on ? 'none' : '';
+      document.getElementById(spinId).style.display = on ? '' : 'none';
+    }
+  </script>
+</body>
+</html>

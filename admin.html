@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – Vehicle Insurance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="glow-blob a"></div>
+  <div class="glow-blob b"></div>
+
+  <div class="page-layout" style="position:relative;z-index:5;">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="s-icon">🚗</div>
+        <div>
+          <div class="s-name">VehicleInsure</div>
+          <div class="s-role">Admin Panel</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <div class="nav-item active" onclick="showSection('home')">
+          <span class="nav-icon">🏠</span> Dashboard
+        </div>
+
+        <div class="nav-section-label">UnderWriter Management</div>
+        <div class="nav-item" onclick="showSection('register')">
+          <span class="nav-icon">➕</span> Register UnderWriter
+        </div>
+        <div class="nav-item" onclick="showSection('search')">
+          <span class="nav-icon">🔍</span> Search by ID
+        </div>
+        <div class="nav-item" onclick="showSection('update')">
+          <span class="nav-icon">🔑</span> Update Password
+        </div>
+        <div class="nav-item" onclick="showSection('delete')">
+          <span class="nav-icon">🗑️</span> Delete UnderWriter
+        </div>
+        <div class="nav-item" onclick="showSection('alluw')">
+          <span class="nav-icon">📋</span> All UnderWriters
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="s-avatar" id="adminAvatar">A</div>
+          <div class="s-user-info">
+            <div class="s-uname" id="adminName">Administrator</div>
+            <div class="s-urole">Super Admin</div>
+          </div>
+          <button class="btn-logout-sm" onclick="logout()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- ---- HOME ---- -->
+      <section class="content-area active" id="sec-home">
+        <div class="page-hdr">
+          <h2>👋 Dashboard</h2>
+          <p>Welcome back, Administrator. Here's a quick overview.</p>
+        </div>
+        <div class="stats-row" id="statsRow">
+          <div class="stat-tile"><div class="st-val" id="statTotal">0</div><div class="st-lbl">Total UnderWriters</div></div>
+          <div class="stat-tile"><div class="st-val" id="statActive">0</div><div class="st-lbl">Active Today</div></div>
+          <div class="stat-tile"><div class="st-val" id="statNext">–</div><div class="st-lbl">Next UW ID</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="ct-icon">🧑‍💼</span> Quick Actions</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button class="btn btn-primary" onclick="showSection('register')">➕ Register New UnderWriter</button>
+            <button class="btn btn-ghost"   onclick="showSection('alluw')">📋 View All UnderWriters</button>
+            <button class="btn btn-ghost"   onclick="showSection('search')">🔍 Search by ID</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- REGISTER UNDERWRITER ---- -->
+      <section class="content-area" id="sec-register">
+        <div class="page-hdr">
+          <h2>➕ Register UnderWriter</h2>
+          <p>Fill in all fields to create a new UnderWriter account.</p>
+        </div>
+        <div class="card">
+          <form id="regUWForm" novalidate>
+            <div class="form-grid">
+
+              <!-- UnderWriter ID (auto-generated) -->
+              <div class="field">
+                <label class="field-label" for="uw-id">UnderWriter ID</label>
+                <input type="text" id="uw-id" class="field-input" readonly style="cursor:not-allowed;opacity:0.7;" placeholder="Auto-generated" />
+                <span class="field-hint">Auto-populated sequential number.</span>
+              </div>
+
+              <!-- Name -->
+              <div class="field">
+                <label class="field-label" for="uw-name">Name <span class="req">*</span></label>
+                <input type="text" id="uw-name" class="field-input" placeholder="Full name" maxlength="50" required autocomplete="off" />
+                <span class="field-error" id="uw-name-err"></span>
+                <span class="field-hint">Maximum 50 characters.</span>
+              </div>
+
+              <!-- DOB -->
+              <div class="field">
+                <label class="field-label" for="uw-dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="uw-dob" class="field-input" required />
+                <span class="field-error" id="uw-dob-err"></span>
+              </div>
+
+              <!-- Joining Date -->
+              <div class="field">
+                <label class="field-label" for="uw-join">Joining Date <span class="req">*</span></label>
+                <input type="date" id="uw-join" class="field-input" required />
+                <span class="field-error" id="uw-join-err"></span>
+              </div>
+
+              <!-- Default Password -->
+              <div class="field span2">
+                <label class="field-label" for="uw-pw">Default Password <span class="req">*</span></label>
+                <div class="pw-wrap">
+                  <input type="password" id="uw-pw" class="field-input" placeholder="Alphanumeric + ≥1 special character" autocomplete="new-password" required />
+                  <button type="button" class="pw-toggle" onclick="togglePw('uw-pw',this)" aria-label="Toggle">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" id="uw-pw-err"></span>
+                <span class="field-hint">Must contain letters, numbers, and at least one special character (e.g. Admin@123).</span>
+              </div>
+
+            </div><!-- /form-grid -->
+
+            <div style="display:flex;gap:12px;margin-top:8px;">
+              <button type="submit" class="btn btn-primary" id="regUWBtn">
+                <span id="regUWTxt">Register UnderWriter</span>
+                <span class="spinner" id="regUWSpin" style="display:none;"></span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="resetRegForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---- SEARCH UNDERWRITER ---- -->
+      <section class="content-area" id="sec-search">
+        <div class="page-hdr">
+          <h2>🔍 Search UnderWriter by ID</h2>
+          <p>Enter an UnderWriter ID to view full details.</p>
+        </div>
+        <div class="card">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="srch-id">UnderWriter ID <span class="req">*</span></label>
+              <input type="text" id="srch-id" class="field-input" placeholder="e.g. UW001" autocomplete="off" />
+              <span class="field-error" id="srch-err"></span>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button class="btn btn-primary" onclick="searchUW()">🔍 Search</button>
+            </div>
+          </div>
+          <div class="result-zone" id="srch-result"></div>
+        </div>
+      </section>
+
+      <!-- ---- UPDATE PASSWORD ---- -->
+      <section class="content-area" id="sec-update">
+        <div class="page-hdr">
+          <h2>🔑 Update UnderWriter Password</h2>
+          <p>Enter the UnderWriter ID and set a new password.</p>
+        </div>
+        <div class="card">
+          <form id="updForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="upd-id">UnderWriter ID <span class="req">*</span></label>
+                <input type="text" id="upd-id" class="field-input" placeholder="e.g. UW001" autocomplete="off" required />
+                <span class="field-error" id="upd-id-err"></span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="upd-pw">New Password <span class="req">*</span></label>
+                <div class="pw-wrap">
+                  <input type="password" id="upd-pw" class="field-input" placeholder="New password" autocomplete="new-password" required />
+                  <button type="button" class="pw-toggle" onclick="togglePw('upd-pw',this)" aria-label="Toggle">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" id="upd-pw-err"></span>
+                <span class="field-hint">Alphanumeric + ≥1 special character.</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-warning" id="updBtn">
+              <span id="updTxt">Update Password</span>
+              <span class="spinner" id="updSpin" style="display:none;"></span>
+            </button>
+            <div class="result-zone" id="upd-result"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---- DELETE UNDERWRITER ---- -->
+      <section class="content-area" id="sec-delete">
+        <div class="page-hdr">
+          <h2>🗑️ Delete UnderWriter</h2>
+          <p>Permanently remove an UnderWriter record by ID.</p>
+        </div>
+        <div class="card">
+          <div class="alert alert-danger">⚠️ This action is irreversible. The UnderWriter will no longer be able to log in.</div>
+          <form id="delForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="del-id">UnderWriter ID <span class="req">*</span></label>
+                <input type="text" id="del-id" class="field-input" placeholder="e.g. UW001" autocomplete="off" required />
+                <span class="field-error" id="del-id-err"></span>
+              </div>
+              <div class="field" style="display:flex;align-items:flex-end;">
+                <button type="button" class="btn btn-ghost" onclick="previewDelete()">Preview</button>
+              </div>
+            </div>
+            <div class="result-zone" id="del-preview"></div>
+            <div id="del-confirm-area" style="display:none;margin-top:16px;">
+              <button type="submit" class="btn btn-danger">🗑️ Confirm Delete</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---- ALL UNDERWRITERS ---- -->
+      <section class="content-area" id="sec-alluw">
+        <div class="page-hdr">
+          <h2>📋 All UnderWriters</h2>
+          <p>Complete list of registered underwriters in the system.</p>
+        </div>
+        <div class="card" style="padding:0;overflow:auto;">
+          <div id="allUWContent"></div>
+        </div>
+      </section>
+
+    </main><!-- /main-content -->
+  </div><!-- /page-layout -->
+
+  <script src="utils.js"></script>
+  <script>
+    /* ---- Auth Guard ---- */
+    requireAuth('admin');
+
+    /* ---- Populate user info ---- */
+    const cu = getCurrentUser();
+    if (cu) { document.getElementById('adminName').textContent = cu.name || cu.userId; }
+
+    /* ---- Active section tracking ---- */
+    let currentSection = 'home';
+    const sections = ['home','register','search','update','delete','alluw'];
+    const navItems  = document.querySelectorAll('.nav-item');
+
+    function showSection(name) {
+      currentSection = name;
+      sections.forEach(s => document.getElementById('sec-'+s).classList.remove('active'));
+      document.getElementById('sec-'+name).classList.add('active');
+      navItems.forEach(el => el.classList.remove('active'));
+      const idx = ['home','register','search','update','delete','alluw'].indexOf(name);
+      if (navItems[idx]) navItems[idx].classList.add('active');
+      // Section-specific setup
+      if (name === 'register') { document.getElementById('uw-id').value = generateUnderwriterId(); }
+      if (name === 'alluw')    { renderAllUW(); }
+      if (name === 'home')     { updateStats(); }
+      // Clear result zones
+      ['srch-result','upd-result','del-preview'].forEach(id => {
+        const el = document.getElementById(id); if(el) el.innerHTML='';
+      });
+      document.getElementById('del-confirm-area') && (document.getElementById('del-confirm-area').style.display='none');
+    }
+
+    /* ---- Stats ---- */
+    function updateStats() {
+      const uws = getUnderwriters();
+      document.getElementById('statTotal').textContent  = uws.length;
+      document.getElementById('statActive').textContent = uws.length;
+      document.getElementById('statNext').textContent   = generateUnderwriterId();
+    }
+    updateStats();
+
+    /* ---- Toggle Password ---- */
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.style.color = inp.type === 'text' ? 'var(--primary)' : '';
+    }
+
+    /* ---- Helpers ---- */
+    function setErr(id, msg)  { const e=document.getElementById(id); e.textContent=msg; e.classList.add('show'); document.getElementById(id.replace('-err',''))?.classList.add('err'); }
+    function clearErr(id)     { const e=document.getElementById(id); e.textContent=''; e.classList.remove('show'); document.getElementById(id.replace('-err',''))?.classList.remove('err'); }
+    function setLoad(btnId,txtId,spinId,on) { document.getElementById(btnId).disabled=on; document.getElementById(txtId).style.display=on?'none':''; document.getElementById(spinId).style.display=on?'':'none'; }
+
+    function buildInfoBox(uw) {
+      return `<div class="info-box" style="margin-top:14px;">
+        <div class="info-row"><span class="info-label">UW ID</span><span class="info-value"><span class="badge badge-blue">${uw.id}</span></span></div>
+        <div class="info-row"><span class="info-label">Name</span><span class="info-value">${uw.name}</span></div>
+        <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-value">${uw.dob}</span></div>
+        <div class="info-row"><span class="info-label">Joining Date</span><span class="info-value">${uw.joiningDate}</span></div>
+      </div>`;
+    }
+
+    /* ================================================================
+       REGISTER UNDERWRITER
+       ================================================================ */
+    document.getElementById('regUWForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const errs = ['uw-name-err','uw-dob-err','uw-join-err','uw-pw-err'];
+      errs.forEach(clearErr);
+
+      const name = document.getElementById('uw-name').value.trim();
+      const dob  = document.getElementById('uw-dob').value;
+      const join = document.getElementById('uw-join').value;
+      const pw   = document.getElementById('uw-pw').value;
+      let ok = true;
+
+      if (!name)              { setErr('uw-name-err','Name is required.'); ok=false; }
+      if (!dob)               { setErr('uw-dob-err','Date of Birth is required.'); ok=false; }
+      if (!join)              { setErr('uw-join-err','Joining Date is required.'); ok=false; }
+      if (!pw)                { setErr('uw-pw-err','Password is required.'); ok=false; }
+      else if (!validatePassword(pw)) { setErr('uw-pw-err','Must contain letters, numbers and at least one special character.'); ok=false; }
+
+      if (!ok) return;
+
+      setLoad('regUWBtn','regUWTxt','regUWSpin', true);
+      setTimeout(() => {
+        const id = document.getElementById('uw-id').value;
+        addUnderwriter({ id, name, dob, joiningDate: join, password: pw });
+        setLoad('regUWBtn','regUWTxt','regUWSpin', false);
+        showToast(`UnderWriter ${id} – ${name} registered!`, 'success');
+        resetRegForm();
+        updateStats();
+      }, 700);
+    });
+
+    function resetRegForm() {
+      document.getElementById('regUWForm').reset();
+      document.getElementById('uw-id').value = generateUnderwriterId();
+      ['uw-name-err','uw-dob-err','uw-join-err','uw-pw-err'].forEach(clearErr);
+    }
+
+    /* ================================================================
+       SEARCH UNDERWRITER
+       ================================================================ */
+    function searchUW() {
+      clearErr('srch-err');
+      const id = document.getElementById('srch-id').value.trim();
+      if (!id) { setErr('srch-err','Enter an UnderWriter ID.'); return; }
+      const uw = findUnderwriterById(id);
+      const zone = document.getElementById('srch-result');
+      if (!uw) {
+        zone.innerHTML = `<div class="alert alert-danger" style="margin-top:14px;">❌ No UnderWriter found with ID <b>${id}</b>.</div>`;
+      } else {
+        zone.innerHTML = `<div class="alert alert-success" style="margin-top:0;">✅ UnderWriter found.</div>` + buildInfoBox(uw);
+      }
+    }
+    document.getElementById('srch-id').addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();searchUW();} });
+
+    /* ================================================================
+       UPDATE PASSWORD
+       ================================================================ */
+    document.getElementById('updForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearErr('upd-id-err'); clearErr('upd-pw-err');
+      const id = document.getElementById('upd-id').value.trim();
+      const pw = document.getElementById('upd-pw').value;
+      let ok = true;
+      if (!id) { setErr('upd-id-err','UnderWriter ID is required.'); ok=false; }
+      if (!pw) { setErr('upd-pw-err','New password is required.'); ok=false; }
+      else if (!validatePassword(pw)) { setErr('upd-pw-err','Must contain letters, numbers and at least one special character.'); ok=false; }
+      if (!ok) return;
+
+      const uw = findUnderwriterById(id);
+      const zone = document.getElementById('upd-result');
+      if (!uw) {
+        zone.innerHTML = `<div class="alert alert-danger" style="margin-top:14px;">❌ No UnderWriter found with ID <b>${id}</b>.</div>`;
+        return;
+      }
+
+      setLoad('updBtn','updTxt','updSpin', true);
+      setTimeout(() => {
+        updateUnderwriterPassword(id, pw);
+        setLoad('updBtn','updTxt','updSpin', false);
+        document.getElementById('updForm').reset();
+        zone.innerHTML = `<div class="alert alert-success" style="margin-top:14px;">✅ Password updated successfully for <b>${uw.name}</b> (${id}).</div>`;
+        showToast('Password updated for ' + uw.name, 'success');
+      }, 700);
+    });
+
+    /* ================================================================
+       DELETE UNDERWRITER
+       ================================================================ */
+    function previewDelete() {
+      clearErr('del-id-err');
+      const id = document.getElementById('del-id').value.trim();
+      if (!id) { setErr('del-id-err','UnderWriter ID is required.'); return; }
+      const uw = findUnderwriterById(id);
+      const preview = document.getElementById('del-preview');
+      const confirm = document.getElementById('del-confirm-area');
+      if (!uw) {
+        preview.innerHTML = `<div class="alert alert-danger" style="margin-top:14px;">❌ No UnderWriter found with ID <b>${id}</b>.</div>`;
+        confirm.style.display = 'none';
+      } else {
+        preview.innerHTML = `<div class="alert alert-danger" style="margin-top:14px;">⚠️ You are about to delete the following record:</div>` + buildInfoBox(uw);
+        confirm.style.display = 'block';
+      }
+    }
+
+    document.getElementById('delForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('del-id').value.trim();
+      const uw = findUnderwriterById(id);
+      if (!uw) return;
+      deleteUnderwriter(id);
+      document.getElementById('del-preview').innerHTML = `<div class="alert alert-success" style="margin-top:14px;">✅ UnderWriter <b>${id}</b> (${uw.name}) has been deleted.</div>`;
+      document.getElementById('del-confirm-area').style.display = 'none';
+      document.getElementById('del-id').value = '';
+      showToast('UnderWriter ' + id + ' deleted.', 'warning');
+      updateStats();
+    });
+
+    /* ================================================================
+       ALL UNDERWRITERS TABLE
+       ================================================================ */
+    function renderAllUW() {
+      const uws  = getUnderwriters();
+      const zone = document.getElementById('allUWContent');
+      if (!uws.length) {
+        zone.innerHTML = `<div class="empty-state"><div class="es-icon">🧑‍💼</div><p>No underwriters registered yet.<br/>Use the <b>Register UnderWriter</b> option to add one.</p></div>`;
+        return;
+      }
+      zone.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>UW ID</th><th>Name</th><th>Date of Birth</th><th>Joining Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${uws.map(u => `
+              <tr>
+                <td><span class="badge badge-blue">${u.id}</span></td>
+                <td style="font-weight:600;">${u.name}</td>
+                <td>${u.dob}</td>
+                <td>${u.joiningDate}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    /* Init section */
+    showSection('home');
+  </script>
+</body>
+</html>

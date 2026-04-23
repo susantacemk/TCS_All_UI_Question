@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnderWriter Dashboard – Vehicle Insurance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="glow-blob a"></div>
+  <div class="glow-blob b"></div>
+
+  <div class="page-layout" style="position:relative;z-index:5;">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="s-icon">🚗</div>
+        <div>
+          <div class="s-name">VehicleInsure</div>
+          <div class="s-role">UnderWriter Panel</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <div class="nav-item active" onclick="showSection('home')">
+          <span class="nav-icon">🏠</span> Dashboard
+        </div>
+
+        <div class="nav-section-label">Vehicle Insurance</div>
+        <div class="nav-item" onclick="showSection('create')">
+          <span class="nav-icon">➕</span> Create New Policy
+        </div>
+        <div class="nav-item" onclick="showSection('mypolicies')">
+          <span class="nav-icon">📋</span> My Policies
+        </div>
+        <div class="nav-item" onclick="showSection('allpolicies')">
+          <span class="nav-icon">🗂️</span> All Policies
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="s-avatar" id="uwAvatar">UW</div>
+          <div class="s-user-info">
+            <div class="s-uname" id="uwName">UnderWriter</div>
+            <div class="s-urole" id="uwIdDisplay">–</div>
+          </div>
+          <button class="btn-logout-sm" onclick="logout()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- ---- HOME ---- -->
+      <section class="content-area active" id="sec-home">
+        <div class="page-hdr">
+          <h2>👋 Welcome, <span id="homeUWName">UnderWriter</span></h2>
+          <p>Manage vehicle insurance policies from this panel.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-tile"><div class="st-val" id="statMine">0</div><div class="st-lbl">My Policies</div></div>
+          <div class="stat-tile"><div class="st-val" id="statAll">0</div><div class="st-lbl">Total Policies</div></div>
+          <div class="stat-tile"><div class="st-val" id="statFullCount">0</div><div class="st-lbl">Full Insurance</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="ct-icon">🚗</span> Quick Actions</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button class="btn btn-primary" onclick="showSection('create')">➕ Create New Policy</button>
+            <button class="btn btn-ghost"   onclick="showSection('mypolicies')">📋 View My Policies</button>
+            <button class="btn btn-ghost"   onclick="showSection('allpolicies')">🗂️ All Policies</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- CREATE POLICY ---- -->
+      <section class="content-area" id="sec-create">
+        <div class="page-hdr">
+          <h2>➕ Create Vehicle Insurance Policy</h2>
+          <p>Fill in all the details below to create a new vehicle insurance policy.</p>
+        </div>
+        <div class="card">
+          <form id="policyForm" novalidate>
+            <div class="form-grid">
+
+              <!-- Vehicle No -->
+              <div class="field">
+                <label class="field-label" for="p-vno">Vehicle No <span class="req">*</span></label>
+                <input type="text" id="p-vno" class="field-input" placeholder="e.g. MH12AB1234" maxlength="10" autocomplete="off" required />
+                <span class="field-error" id="p-vno-err"></span>
+                <span class="field-hint">Maximum 10 characters.</span>
+              </div>
+
+              <!-- Vehicle Type -->
+              <div class="field">
+                <label class="field-label" for="p-vtype">Vehicle Type <span class="req">*</span></label>
+                <select id="p-vtype" class="field-select field-input" required>
+                  <option value="">— Select Type —</option>
+                  <option value="2-wheeler">2-Wheeler</option>
+                  <option value="4-wheeler">4-Wheeler</option>
+                </select>
+                <span class="field-error" id="p-vtype-err"></span>
+              </div>
+
+              <!-- Customer Name -->
+              <div class="field">
+                <label class="field-label" for="p-cname">Customer Name <span class="req">*</span></label>
+                <input type="text" id="p-cname" class="field-input" placeholder="Full name of customer" maxlength="50" autocomplete="off" required />
+                <span class="field-error" id="p-cname-err"></span>
+                <span class="field-hint">Maximum 50 characters.</span>
+              </div>
+
+              <!-- Phone No -->
+              <div class="field">
+                <label class="field-label" for="p-phone">Phone No <span class="req">*</span></label>
+                <input type="text" id="p-phone" class="field-input" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="off" required />
+                <span class="field-error" id="p-phone-err"></span>
+                <span class="field-hint">Exactly 10 digits.</span>
+              </div>
+
+              <!-- Engine No -->
+              <div class="field">
+                <label class="field-label" for="p-eng">Engine No <span class="req">*</span></label>
+                <input type="text" id="p-eng" class="field-input" placeholder="Engine number (integer)" inputmode="numeric" autocomplete="off" required />
+                <span class="field-error" id="p-eng-err"></span>
+              </div>
+
+              <!-- Chasis No -->
+              <div class="field">
+                <label class="field-label" for="p-chasis">Chasis No <span class="req">*</span></label>
+                <input type="text" id="p-chasis" class="field-input" placeholder="Chasis number (integer)" inputmode="numeric" autocomplete="off" required />
+                <span class="field-error" id="p-chasis-err"></span>
+              </div>
+
+              <!-- Premium Amount -->
+              <div class="field">
+                <label class="field-label" for="p-prem">Premium Amount (₹) <span class="req">*</span></label>
+                <input type="number" id="p-prem" class="field-input" placeholder="e.g. 5000" min="1" autocomplete="off" required />
+                <span class="field-error" id="p-prem-err"></span>
+              </div>
+
+              <!-- Insurance Type -->
+              <div class="field">
+                <label class="field-label" for="p-itype">Insurance Type <span class="req">*</span></label>
+                <select id="p-itype" class="field-select field-input" required>
+                  <option value="">— Select Type —</option>
+                  <option value="Full Insurance">Full Insurance</option>
+                  <option value="ThirdParty">Third Party</option>
+                </select>
+                <span class="field-error" id="p-itype-err"></span>
+              </div>
+
+              <!-- From Date -->
+              <div class="field">
+                <label class="field-label" for="p-from">From Date <span class="req">*</span></label>
+                <input type="date" id="p-from" class="field-input" required />
+                <span class="field-error" id="p-from-err"></span>
+              </div>
+
+              <!-- To Date -->
+              <div class="field">
+                <label class="field-label" for="p-to">To Date <span class="req">*</span></label>
+                <input type="date" id="p-to" class="field-input" required />
+                <span class="field-error" id="p-to-err"></span>
+              </div>
+
+              <!-- UnderWriter ID (pre-filled) -->
+              <div class="field span2">
+                <label class="field-label" for="p-uwid">UnderWriter ID</label>
+                <input type="text" id="p-uwid" class="field-input" readonly style="cursor:not-allowed;opacity:0.7;" />
+                <span class="field-hint">Auto-populated from your session.</span>
+              </div>
+
+            </div><!-- /form-grid -->
+
+            <div style="display:flex;gap:12px;margin-top:8px;">
+              <button type="submit" class="btn btn-primary" id="polBtn">
+                <span id="polTxt">Create Policy</span>
+                <span class="spinner" id="polSpin" style="display:none;"></span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="resetPolicyForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---- MY POLICIES ---- -->
+      <section class="content-area" id="sec-mypolicies">
+        <div class="page-hdr">
+          <h2>📋 My Policies</h2>
+          <p>Policies created by you.</p>
+        </div>
+        <div class="card" style="padding:0;overflow:auto;">
+          <div id="myPoliciesContent"></div>
+        </div>
+      </section>
+
+      <!-- ---- ALL POLICIES ---- -->
+      <section class="content-area" id="sec-allpolicies">
+        <div class="page-hdr">
+          <h2>🗂️ All Policies</h2>
+          <p>All vehicle insurance policies in the system.</p>
+        </div>
+        <div class="card" style="padding:0;overflow:auto;">
+          <div id="allPoliciesContent"></div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /page-layout -->
+
+  <script src="utils.js"></script>
+  <script>
+    /* ---- Auth Guard ---- */
+    requireAuth('underwriter');
+
+    /* ---- Current user info ---- */
+    const cu = getCurrentUser();
+    let currentUWId = '';
+    if (cu) {
+      currentUWId = cu.userId;
+      const initials = cu.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('uwAvatar').textContent   = initials;
+      document.getElementById('uwName').textContent     = cu.name;
+      document.getElementById('uwIdDisplay').textContent = cu.userId;
+      document.getElementById('homeUWName').textContent  = cu.name;
+      document.getElementById('p-uwid').value            = cu.userId;
+    }
+
+    /* ---- Section navigation ---- */
+    const navItems = document.querySelectorAll('.nav-item');
+    const sectionNames = ['home','create','mypolicies','allpolicies'];
+
+    function showSection(name) {
+      sectionNames.forEach(s => document.getElementById('sec-'+s).classList.remove('active'));
+      document.getElementById('sec-'+name).classList.add('active');
+      navItems.forEach(el => el.classList.remove('active'));
+      const idx = sectionNames.indexOf(name);
+      if (navItems[idx]) navItems[idx].classList.add('active');
+      if (name === 'mypolicies')  renderMyPolicies();
+      if (name === 'allpolicies') renderAllPolicies();
+      if (name === 'home')        updateStats();
+    }
+
+    /* ---- Stats ---- */
+    function updateStats() {
+      const all   = getPolicies();
+      const mine  = all.filter(p => p.underwriterId && p.underwriterId.toUpperCase() === currentUWId.toUpperCase());
+      const full  = all.filter(p => p.insuranceType === 'Full Insurance');
+      document.getElementById('statMine').textContent      = mine.length;
+      document.getElementById('statAll').textContent       = all.length;
+      document.getElementById('statFullCount').textContent = full.length;
+    }
+    updateStats();
+
+    /* ---- Helpers ---- */
+    function setErr(id,msg)  { const e=document.getElementById(id); e.textContent=msg; e.classList.add('show'); document.getElementById(id.replace('-err',''))?.classList.add('err'); }
+    function clearErr(id)    { const e=document.getElementById(id); e.textContent=''; e.classList.remove('show'); document.getElementById(id.replace('-err',''))?.classList.remove('err'); }
+    function setLoad(btnId,txtId,spId,on) { document.getElementById(btnId).disabled=on; document.getElementById(txtId).style.display=on?'none':''; document.getElementById(spId).style.display=on?'':'none'; }
+
+    /* ---- Block non-digits on numeric fields ---- */
+    ['p-phone','p-eng','p-chasis'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function(){ this.value=this.value.replace(/\D/g,''); });
+      document.getElementById(id).addEventListener('keypress', e=>{ if(!/\d/.test(e.key)) e.preventDefault(); });
+    });
+
+    /* ================================================================
+       CREATE POLICY FORM
+       ================================================================ */
+    document.getElementById('policyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const errFields = ['p-vno','p-vtype','p-cname','p-phone','p-eng','p-chasis','p-prem','p-itype','p-from','p-to'];
+      errFields.forEach(id => clearErr(id+'-err'));
+
+      const vno   = document.getElementById('p-vno').value.trim();
+      const vtype = document.getElementById('p-vtype').value;
+      const cname = document.getElementById('p-cname').value.trim();
+      const phone = document.getElementById('p-phone').value.trim();
+      const eng   = document.getElementById('p-eng').value.trim();
+      const chasis= document.getElementById('p-chasis').value.trim();
+      const prem  = document.getElementById('p-prem').value.trim();
+      const itype = document.getElementById('p-itype').value;
+      const from  = document.getElementById('p-from').value;
+      const to    = document.getElementById('p-to').value;
+      const uwid  = document.getElementById('p-uwid').value;
+
+      let ok = true;
+
+      if (!vno)             { setErr('p-vno-err','Vehicle No is required.');      ok=false; }
+      else if (vno.length > 10) { setErr('p-vno-err','Maximum 10 characters.'); ok=false; }
+
+      if (!vtype)           { setErr('p-vtype-err','Vehicle Type is required.');  ok=false; }
+
+      if (!cname)           { setErr('p-cname-err','Customer Name is required.'); ok=false; }
+      else if (cname.length > 50) { setErr('p-cname-err','Maximum 50 characters.'); ok=false; }
+
+      if (!phone)           { setErr('p-phone-err','Phone No is required.');       ok=false; }
+      else if (!/^\d{10}$/.test(phone)) { setErr('p-phone-err','Must be exactly 10 digits.'); ok=false; }
+
+      if (!eng)             { setErr('p-eng-err','Engine No is required.');        ok=false; }
+      else if (!/^\d+$/.test(eng))  { setErr('p-eng-err','Must be a numeric value.'); ok=false; }
+
+      if (!chasis)          { setErr('p-chasis-err','Chasis No is required.');     ok=false; }
+      else if (!/^\d+$/.test(chasis)) { setErr('p-chasis-err','Must be a numeric value.'); ok=false; }
+
+      if (!prem)            { setErr('p-prem-err','Premium Amount is required.');  ok=false; }
+      else if (Number(prem) <= 0) { setErr('p-prem-err','Must be a positive amount.'); ok=false; }
+
+      if (!itype)           { setErr('p-itype-err','Insurance Type is required.'); ok=false; }
+
+      if (!from)            { setErr('p-from-err','From Date is required.');       ok=false; }
+      if (!to)              { setErr('p-to-err','To Date is required.');           ok=false; }
+      if (from && to && to <= from) { setErr('p-to-err','To Date must be after From Date.'); ok=false; }
+
+      if (!ok) { showToast('Please fix the highlighted errors.', 'error'); return; }
+
+      setLoad('polBtn','polTxt','polSpin', true);
+      setTimeout(() => {
+        const policyId = 'POL' + String(getPolicies().length + 1).padStart(4,'0');
+        addPolicy({
+          policyId, vehicleNo: vno, vehicleType: vtype, customerName: cname,
+          phoneNo: phone, engineNo: eng, chasisNo: chasis,
+          premiumAmount: Number(prem), insuranceType: itype,
+          fromDate: from, toDate: to, underwriterId: uwid,
+          createdAt: new Date().toISOString()
+        });
+        setLoad('polBtn','polTxt','polSpin', false);
+        showToast('Policy ' + policyId + ' created!', 'success');
+        resetPolicyForm();
+        updateStats();
+      }, 800);
+    });
+
+    function resetPolicyForm() {
+      const errFields = ['p-vno','p-vtype','p-cname','p-phone','p-eng','p-chasis','p-prem','p-itype','p-from','p-to'];
+      errFields.forEach(id => clearErr(id+'-err'));
+      document.getElementById('policyForm').reset();
+      document.getElementById('p-uwid').value = currentUWId;
+    }
+
+    /* ================================================================
+       RENDER POLICY TABLES
+       ================================================================ */
+    function policyTableHTML(policies) {
+      if (!policies.length) {
+        return `<div class="empty-state"><div class="es-icon">🚗</div><p>No policies found. Use <b>Create New Policy</b> to add one.</p></div>`;
+      }
+      return `
+        <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Policy ID</th><th>Vehicle No</th><th>Type</th>
+              <th>Customer</th><th>Phone</th><th>Premium</th>
+              <th>Insurance</th><th>From</th><th>To</th><th>UW ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${policies.map(p => `
+              <tr>
+                <td><span class="badge badge-blue">${p.policyId}</span></td>
+                <td style="font-weight:600;">${p.vehicleNo}</td>
+                <td><span class="badge ${p.vehicleType==='2-wheeler'?'badge-orange':'badge-green'}">${p.vehicleType}</span></td>
+                <td>${p.customerName}</td>
+                <td>${p.phoneNo}</td>
+                <td>₹${Number(p.premiumAmount).toLocaleString('en-IN')}</td>
+                <td><span class="badge ${p.insuranceType==='Full Insurance'?'badge-green':'badge-orange'}">${p.insuranceType}</span></td>
+                <td>${p.fromDate}</td>
+                <td>${p.toDate}</td>
+                <td><span class="badge badge-blue">${p.underwriterId}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        </div>`;
+    }
+
+    function renderMyPolicies() {
+      const mine = getPolicies().filter(p =>
+        p.underwriterId && p.underwriterId.toUpperCase() === currentUWId.toUpperCase()
+      );
+      document.getElementById('myPoliciesContent').innerHTML = policyTableHTML(mine);
+    }
+
+    function renderAllPolicies() {
+      document.getElementById('allPoliciesContent').innerHTML = policyTableHTML(getPolicies());
+    }
+
+    /* Init */
+    showSection('home');
+  </script>
+</body>
+</html>
